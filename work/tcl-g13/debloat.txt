@@ -1,0 +1,41 @@
+# TCL G13 (G13_2K_GB), Google TV 14, UKN2.241110.001 AU13. Lista propia de este televisor,
+# basada en examples/tcl-43s5k/debloat.txt. Todo se DESACTIVA, no se desinstala.
+# Las tandas se descomentan una a una sobre este mismo archivo, para que haya un solo registro de restauracion.
+#
+# Aplicar:  powershell -ExecutionPolicy Bypass -File tools\disable.ps1 -TvHost <ip del tv> work\tcl-g13\debloat.txt
+# Deshacer: powershell -ExecutionPolicy Bypass -File tools\restore.ps1 -TvHost <ip del tv> work\tcl-g13\debloat.txt -Stock com.google.android.apps.tv.launcherx
+#
+# Se conservan por eleccion: com.google.android.apps.mediashell (Chromecast), com.tcl.ttvs (actualizaciones),
+# Netflix, YouTube, Disney+, Movistar.
+# Se conservan porque el TV los necesita: com.mediatek.wwtv.tvcenter, com.mediatek.tvinput, com.mediatek.tv.service,
+# com.tcl.partnercustomizer, com.tcl.suspension, com.tcl.keyhelp, com.tcl.useragreement, com.tcl.factory.view,
+# mediatek.factorymenu.ui, com.mediatek.wwtv.setupwizard, com.google.android.tv.remote.service, com.mediatek.MtkDemo.
+
+# Tanda 1: telemetria, promociones e instalaciones automaticas
+com.tcl.messagebox                          # mensajes y promociones de TCL
+com.tcl.logkit                              # captura y subida de registros
+android.autoinstalls.config.google.gtvpai   # instala apps de socios sin avisar
+com.google.android.partnersetup             # atribucion de socios
+com.tcl.guard                               # "limpiador" de TCL
+fusion.android.tv.demo                      # demo de tienda
+
+# Tanda 2: extras y apps que no se usan
+com.tcl.browser                          # navegador de TCL
+com.google.android.feedback
+com.android.tv.feedbackconsent
+com.google.android.play.games            # por eleccion
+# com.google.android.katniss             # asistente de voz: se desactivo, pero com.mediatek.wwtv.tvcenter (TV en vivo, necesario) lo reactiva al arrancar
+com.google.android.youtube.tvmusic       # YouTube Music, por eleccion
+com.wbd.stream                           # Max, por eleccion
+com.mercadolibre.android.mplay_tv        # Mercado Play, por eleccion
+
+# Tanda 3: servicios publicitarios de Android 14
+com.android.adservices.api
+com.android.ondevicepersonalization.services
+com.android.federatedcompute.services
+
+# Tanda 4: asistente de configuracion; solo cuando la red Wi-Fi ya no le pertenezca
+com.google.android.tungsten.setupwraith
+
+# Tanda 5: salvapantallas promocional; solo con el launcher nuevo como Inicio y su reloj elegido
+com.google.android.apps.tv.dreamx
